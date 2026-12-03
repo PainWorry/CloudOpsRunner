@@ -1,0 +1,10 @@
+{
+  "name": "Hello Params",
+  "description": "Echoes the parameters, then ticks for 30 seconds so Stop can be tested.",
+  "script": "hello.ps1",
+  "parameters": [
+    { "name": "Who", "label": "Who to greet", "type": "text", "default": "world" },
+    { "name": "Color", "label": "Color", "type": "dropdown", "default": "green", "options": ["green", "red", "blue"] },
+    { "name": "Loud", "label": "Shout", "type": "checkbox", "default": false }
+  ]
+}

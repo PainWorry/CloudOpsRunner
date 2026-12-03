@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <SelfContained>false</SelfContained>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>CloudOpsRunner</AssemblyName>
+    <RootNamespace>CloudOpsRunner</RootNamespace>
+    <AssemblyVersion>1.0.0</AssemblyVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Built-in scripts, written to the plugins folder on first run (see Services/DefaultPlugins.cs). -->
+    <EmbeddedResource Include="scripts\*.ps1" LogicalName="scripts.%(Filename)%(Extension)" />
+  </ItemGroup>
+
+</Project>

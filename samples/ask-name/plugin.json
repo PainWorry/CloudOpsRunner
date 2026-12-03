@@ -1,0 +1,8 @@
+{
+  "name": "Ask Name",
+  "description": "Uses Read-Host to test prompts. Try it in Inline and Console modes.",
+  "script": "ask-name.ps1",
+  "parameters": [
+    { "name": "Tag", "label": "Tag (optional, blank = not passed)", "type": "text", "default": "" }
+  ]
+}

@@ -1,0 +1,65 @@
+<Window x:Class="CloudOpsRunner.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="CloudOps Runner" Height="640" Width="1000" MinWidth="800" MinHeight="500"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource WindowBrush}" Foreground="{StaticResource TextBrush}"
+        Closing="Window_Closing">
+  <Grid Margin="8">
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="220"/>
+      <ColumnDefinition Width="*"/>
+    </Grid.ColumnDefinitions>
+
+    <!-- Left: plugin list -->
+    <DockPanel Grid.Column="0" Margin="0,0,8,0">
+      <Button x:Name="ReloadButton" DockPanel.Dock="Bottom" Content="Reload" Margin="0,6,0,0" Padding="8,4" Click="ReloadButton_Click"/>
+      <Button x:Name="AddButton" DockPanel.Dock="Top" Content="+" FontSize="36" FontWeight="Bold" Height="60" Margin="0,0,0,6"
+              Style="{StaticResource AccentButton}" Padding="0,0,0,6"
+              ToolTip="Add your own .ps1 script" Click="AddButton_Click"/>
+      <ListBox x:Name="PluginList" DisplayMemberPath="DisplayName" SelectionChanged="PluginList_SelectionChanged"/>
+    </DockPanel>
+
+    <!-- Right: details, inputs, run controls, output -->
+    <Grid Grid.Column="1">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto"/>
+        <RowDefinition Height="Auto"/>
+        <RowDefinition Height="Auto"/>
+        <RowDefinition Height="*"/>
+        <RowDefinition Height="Auto"/>
+      </Grid.RowDefinitions>
+
+      <StackPanel Grid.Row="0">
+        <TextBlock x:Name="PluginNameText" FontSize="18" FontWeight="SemiBold"/>
+        <TextBlock x:Name="PluginDescText" TextWrapping="Wrap" Margin="0,2,0,8" Foreground="{StaticResource DimTextBrush}"/>
+      </StackPanel>
+
+      <ScrollViewer Grid.Row="1" MaxHeight="260" VerticalScrollBarVisibility="Auto">
+        <StackPanel x:Name="ParamPanel"/>
+      </ScrollViewer>
+
+      <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,8,0,8">
+        <Button x:Name="RunButton" Content="Run" Width="80" Padding="6,3" Style="{StaticResource AccentButton}" Click="RunButton_Click"/>
+        <Button x:Name="StopButton" Content="Stop" Width="80" Margin="8,0,0,0" Padding="6,3" IsEnabled="False" Click="StopButton_Click"/>
+        <TextBlock Text="Run mode:" VerticalAlignment="Center" Margin="24,0,6,0"/>
+        <ComboBox x:Name="ModeCombo" Width="180" SelectedIndex="0">
+          <ComboBoxItem Content="Inline (output box)"/>
+          <ComboBoxItem Content="Console (own window)"/>
+        </ComboBox>
+      </StackPanel>
+
+      <TextBox x:Name="OutputBox" Grid.Row="3" IsReadOnly="True" FontFamily="Consolas" FontSize="13"
+               Background="#121212" Foreground="#D4D4D4"
+               AcceptsReturn="True" TextWrapping="NoWrap"
+               VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto"/>
+
+      <DockPanel Grid.Row="4" Margin="0,6,0,0">
+        <Button x:Name="ClearButton" DockPanel.Dock="Right" Content="Clear" Width="70" Click="ClearButton_Click"/>
+        <TextBlock x:Name="StatusText" DockPanel.Dock="Right" Margin="0,0,12,0" VerticalAlignment="Center" Text="Idle"/>
+        <Button x:Name="SendButton" DockPanel.Dock="Right" Content="Send" Width="60" Margin="6,0,0,0" IsEnabled="False" Click="SendButton_Click"/>
+        <TextBox x:Name="InputBox" IsEnabled="False" KeyDown="InputBox_KeyDown" ToolTip="Stdin for prompts (Inline mode only)"/>
+      </DockPanel>
+    </Grid>
+  </Grid>
+</Window>
